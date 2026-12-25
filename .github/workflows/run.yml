@@ -1,12 +1,16 @@
-name: 刷步数
+name: 刷步数 A组
 
 on:
   schedule:
-    - cron: '48 10,12,14 * * *'
+    - cron: '48 10 * * *'   # 北京时间 18:48
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: mimotion-step-update
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -28,7 +32,7 @@ jobs:
 
       - name: 开始
         env:
-          CONFIG: ${{ secrets.CONFIG }}
+          CONFIG: ${{ secrets.CONFIG_A }}
           AES_KEY: ${{ secrets.AES_KEY }}
         run: |
           pip3 install -r requirements.txt
